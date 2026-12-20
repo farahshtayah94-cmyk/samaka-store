@@ -2,563 +2,165 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAMAKA STORE | عالم الأسماك</title>
-<meta name="description" content="اكتشف عالم أسماك الزينة والأحواض والفلاتر ومستلزمات العناية بالأسماك.">
-
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMAKA STORE | سمكة ستور</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
- --navy:#082f49;
- --blue:#087e9e;
- --cyan:#20b8c7;
- --gold:#f4c76b;
- --light:#f3f9fb;
- --text:#18394b;
- --muted:#718895;
- --white:#fff;
-}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;
- font-family:'Cairo',Tahoma,sans-serif;
- background:var(--light);
- color:var(--text);
-}
-button,input{font-family:inherit}
-a{text-decoration:none;color:inherit}
-header{
- background:var(--navy);
- color:white;
- padding:15px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:20px;
-}
-.logo{
- font-size:25px;
- font-weight:900;
- color:var(--gold);
- letter-spacing:1px;
-}
-.logo span{color:white}
-.header-note{font-size:13px;color:#d7eaf0}
-nav{
- background:#fff;
- padding:15px 7%;
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:30px;
- box-shadow:0 4px 15px #082f4910;
- position:sticky;
- top:0;
- z-index:10;
-}
-nav a{
- font-weight:700;
- font-size:14px;
- transition:.2s;
-}
-nav a:hover{color:var(--cyan)}
-.hero{
- min-height:490px;
- padding:70px 8%;
- display:flex;
- align-items:center;
- background:
- linear-gradient(90deg,rgba(4,34,52,.88),rgba(4,34,52,.25)),
- url('https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=1800&q=85') center/cover;
- color:white;
-}
-.hero-content{max-width:580px}
-.eyebrow{
- color:var(--gold);
- font-weight:800;
- letter-spacing:2px;
- font-size:14px;
-}
-.hero h1{
- font-size:clamp(32px,5vw,55px);
- line-height:1.5;
- margin:12px 0;
-}
-.hero p{
- font-size:17px;
- line-height:2;
- color:#e4f2f5;
-}
-.primary-btn{
- display:inline-block;
- background:var(--gold);
- color:var(--navy);
- padding:13px 28px;
- border-radius:9px;
- font-weight:900;
- margin-top:15px;
- border:0;
- cursor:pointer;
- transition:.25s;
-}
-.primary-btn:hover{transform:translateY(-3px);background:#ffdb8b}
-section{padding:65px 7%}
-.section-heading{text-align:center;margin-bottom:35px}
-.section-heading small{
- color:var(--blue);
- font-weight:800;
- letter-spacing:1px;
-}
-.section-heading h2{
- font-size:30px;
- margin:5px 0;
- color:var(--navy);
-}
-.section-heading p{color:var(--muted);margin:0}
-.features{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:18px;
- margin-top:-35px;
- position:relative;
- padding:0 7%;
-}
-.feature{
- background:white;
- padding:22px 12px;
- border-radius:13px;
- text-align:center;
- box-shadow:0 8px 25px #082f4910;
-}
-.feature-icon{font-size:27px}
-.feature h3{font-size:15px;margin:7px 0 2px}
-.feature p{font-size:12px;color:var(--muted);margin:0}
-.categories{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:20px;
-}
-.category{
- height:210px;
- position:relative;
- border-radius:15px;
- overflow:hidden;
- color:white;
- display:flex;
- align-items:end;
- padding:20px;
- background-size:cover;
- background-position:center;
- transition:.3s;
- cursor:pointer;
-}
-.category:hover{transform:translateY(-5px)}
-.category:before{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(transparent,rgba(0,25,40,.8));
-}
-.category h3{position:relative;margin:0;font-size:19px}
-.cat-fish{background-image:url('https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=700&q=80')}
-.cat-tank{background-image:url('https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=700&q=80')}
-.cat-filter{background-image:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=700&q=80')}
-.cat-food{background-image:url('https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=700&q=80')}
-.products-section{background:#eaf4f7}
-.toolbar{
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
- gap:15px;
- margin-bottom:25px;
-}
-#search{
- padding:12px 16px;
- border:1px solid #d6e4e9;
- border-radius:9px;
- width:min(100%,320px);
- outline:none;
- background:white;
-}
-#search:focus{border-color:var(--cyan)}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{
- background:white;
- color:var(--navy);
- border:1px solid #dce9ed;
- padding:8px 15px;
- border-radius:30px;
- cursor:pointer;
-}
-.filters button.active,.filters button:hover{
- background:var(--navy);
- color:white;
-}
-.products{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:20px;
-}
-.product-card{
- background:white;
- border-radius:14px;
- overflow:hidden;
- box-shadow:0 5px 20px #082f4910;
- transition:.25s;
-}
-.product-card:hover{
- transform:translateY(-5px);
- box-shadow:0 12px 25px #082f4920;
-}
-.product-image{
- width:100%;
- height:210px;
- object-fit:cover;
- display:block;
- background:#e2eff3;
-}
-.product-info{padding:17px}
-.product-info h3{font-size:16px;margin:0 0 8px}
-.product-desc{font-size:12px;color:var(--muted);min-height:38px}
-.price{
- color:#07835d;
- font-size:19px;
- font-weight:900;
- margin:10px 0;
-}
-.add-btn{
- width:100%;
- padding:10px;
- background:var(--navy);
- color:white;
- border:0;
- border-radius:8px;
- cursor:pointer;
- font-weight:700;
-}
-.add-btn:hover{background:var(--blue)}
-.empty-search{
- grid-column:1/-1;
- text-align:center;
- padding:35px;
- color:var(--muted);
-}
-.cart-section{background:white}
-.cart-box{
- max-width:850px;
- margin:auto;
- background:var(--light);
- padding:25px;
- border-radius:15px;
-}
-.cart-row{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- flex-wrap:wrap;
- padding:13px 0;
- border-bottom:1px solid #dce8ed;
-}
-.cart-row button{
- border:0;
- border-radius:6px;
- padding:5px 10px;
- cursor:pointer;
- background:#dcecf1;
- color:var(--navy);
- font-weight:bold;
-}
-.cart-total{
- text-align:left;
- font-size:21px;
- font-weight:900;
- color:var(--blue);
- margin:20px 0;
-}
-.checkout-btn{
- background:var(--blue);
- color:white;
- border:0;
- padding:12px 25px;
- border-radius:8px;
- font-weight:800;
- cursor:pointer;
-}
-.about{
- background:var(--navy);
- color:white;
- display:grid;
- grid-template-columns:1fr 1fr;
- align-items:center;
- gap:40px;
-}
-.about img{
- width:100%;
- height:300px;
- object-fit:cover;
- border-radius:15px;
-}
-.about h2{font-size:30px;color:var(--gold)}
-.about p{line-height:2;color:#d9eaf0}
-footer{
- background:#041f31;
- color:white;
- text-align:center;
- padding:35px 15px;
-}
-footer .logo{margin-bottom:10px}
-footer p{font-size:13px;color:#b8cbd4}
-@media(max-width:900px){
- .products{grid-template-columns:repeat(2,1fr)}
- .categories{grid-template-columns:repeat(2,1fr)}
- .features{grid-template-columns:repeat(2,1fr)}
- .about{grid-template-columns:1fr}
-}
-@media(max-width:550px){
- header{flex-direction:column;text-align:center}
- nav{gap:14px;padding:12px 5px}
- nav a{font-size:12px}
- .hero{min-height:430px;padding:45px 7%}
- section{padding:45px 5%}
- .products{grid-template-columns:1fr 1fr;gap:10px}
- .product-image{height:145px}
- .product-info{padding:11px}
- .product-info h3{font-size:13px}
- .product-desc{font-size:11px}
- .price{font-size:16px}
- .add-btn{font-size:12px;padding:9px 4px}
- .category{height:155px}
- .toolbar{align-items:stretch}
- #search{width:100%}
- .section-heading h2{font-size:24px}
-}
+body{margin:0;font-family:Cairo,sans-serif;background:#f3f9f8;color:#12313c}
+header{background:#082c3b;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:800}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+button{font-family:inherit;cursor:pointer;border:0}
+.hero{margin:25px auto;max-width:1150px;padding:65px 30px;border-radius:22px;background:linear-gradient(90deg,#073342dd,#07334277),url('https://images.unsplash.com/photo-1524704654690-b56c05c78a00?w=1400') center/cover;color:white}
+.hero h1{font-size:38px;margin:0 0 12px}
+.hero p{line-height:2}
+.btn{display:inline-block;background:#e9bc62;color:#17313a;padding:11px 24px;border-radius:10px;text-decoration:none;font-weight:bold}
+.section{max-width:1150px;margin:45px auto;padding:0 18px}
+.section h2{color:#092f40}
+.filters{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+input,select{padding:12px;border:1px solid #d5e4e2;border-radius:10px;font-family:inherit}
+input{flex:1;min-width:180px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 3px 15px #12313c12;display:flex;flex-direction:column}
+.card img{width:100%;height:190px;object-fit:contain;background:#edf5f4;padding:8px}
+.card-content{padding:14px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:15px;margin:5px 0}
+.card p{font-size:12px;color:#71858c;line-height:1.8;flex:1}
+.price{color:#087e83;font-weight:bold}
+.add{background:#092f40;color:white;padding:9px;border-radius:9px;margin-top:10px}
+.add:hover{background:#0b8990}
+.about{background:#e0f2ef;padding:25px;border-radius:17px;line-height:2}
+footer{text-align:center;background:#082c3b;color:white;padding:28px;margin-top:50px}
+#cart{position:fixed;bottom:20px;left:20px;background:#087e83;color:white;padding:14px 20px;border-radius:15px;font-weight:bold;z-index:5}
+#cartPanel{display:none;position:fixed;inset:0;background:#0008;z-index:10}
+.panel{background:white;position:absolute;left:0;top:0;height:100%;width:min(400px,100%);padding:20px;overflow:auto}
+.cartItem{border-bottom:1px solid #ddd;padding:12px 0;display:flex;justify-content:space-between;gap:10px}
+.cartItem button{padding:4px 9px;background:#e4f2ef;border-radius:5px}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.hero h1{font-size:27px}.products{gap:9px}.card img{height:145px}.card-content{padding:9px}}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">🐠 SAMAKA <span>STORE</span></div>
- <div class="header-note">كل ما تحتاجه أسماكك في مكان واحد</div>
+<div class="logo">🐠 SAMAKA STORE</div>
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#products">المنتجات</a>
+<a href="#about">من نحن</a>
+</nav>
 </header>
 
-<nav>
- <a href="#home">الرئيسية</a>
- <a href="#categories">الأقسام</a>
- <a href="#products">المنتجات</a>
- <a href="#cart">🛒 السلة</a>
- <a href="#about">من نحن</a>
-</nav>
+<section class="hero" id="home">
+<h1>أهلاً بك في عالم سمكة ستور 🐠</h1>
+<p>كل ما يحتاجه عالمك المائي من أسماك زينة وأحواض وفلاتر وطعام وإكسسوارات.</p>
+<a href="#products" class="btn">تسوق الآن</a>
+</section>
 
-<div class="hero" id="home">
- <div class="hero-content">
-  <div class="eyebrow">WELCOME TO SAMAKA STORE</div>
-  <h1>عالمك المائي يبدأ من هنا</h1>
-  <p>اكتشف أجمل أسماك الزينة، والأحواض الأنيقة، وكل المستلزمات التي تجعل عالم أسماكك أجمل وأكثر صحة.</p>
-  <a href="#products" class="primary-btn">اكتشف منتجاتنا ←</a>
- </div>
+<section class="section" id="products">
+<h2>منتجاتنا 🛍️</h2>
+<div class="filters">
+<input id="search" placeholder="ابحث عن منتج..." oninput="showProducts()">
+<select id="category" onchange="showProducts()">
+<option value="all">كل المنتجات</option>
+<option value="fish">أسماك الزينة</option>
+<option value="tank">الأحواض</option>
+<option value="filter">الفلاتر والمعدات</option>
+<option value="food">طعام الأسماك</option>
+<option value="decor">الزينة والنباتات</option>
+</select>
 </div>
+<div class="products" id="productsGrid"></div>
+</section>
 
-<div class="features">
- <div class="feature">
-  <div class="feature-icon">🐠</div>
-  <h3>منتجات متنوعة</h3>
-  <p>كل مستلزمات أحواضك</p>
- </div>
- <div class="feature">
-  <div class="feature-icon">💧</div>
-  <h3>عناية أفضل</h3>
-  <p>لبيئة مائية صحية</p>
- </div>
- <div class="feature">
-  <div class="feature-icon">🌿</div>
-  <h3>عالم جميل</h3>
-  <p>أحواض وزينة مميزة</p>
- </div>
- <div class="feature">
-  <div class="feature-icon">✨</div>
-  <h3>تجربة سهلة</h3>
-  <p>تصفح وتسوق بكل بساطة</p>
- </div>
+<section class="section" id="about">
+<div class="about">
+<h2>من نحن؟</h2>
+<p>🐠 SAMAKA STORE – سمكة ستور متجرك المتخصص في عالم أسماك الزينة والأحواض المائية. نوفر لك الأسماك والأحواض والفلاتر ومضخات الهواء وأطعمة الأسماك والإكسسوارات والنباتات المائية. خلي عالمك المائي أجمل!</p>
 </div>
-
-<section id="categories">
- <div class="section-heading">
-  <small>EXPLORE OUR WORLD</small>
-  <h2>تسوق حسب القسم</h2>
-  <p>اختار القسم اللي بتدور عليه</p>
- </div>
- <div class="categories">
-  <a href="#products" class="category cat-fish" onclick="setCategory('fish')"><h3>أسماك الزينة</h3></a>
-  <a href="#products" class="category cat-tank" onclick="setCategory('tank')"><h3>أحواض السمك</h3></a>
-  <a href="#products" class="category cat-filter" onclick="setCategory('equipment')"><h3>الفلاتر والمضخات</h3></a>
-  <a href="#products" class="category cat-food" onclick="setCategory('food')"><h3>الطعام والنباتات</h3></a>
- </div>
-</section>
-
-<section id="products" class="products-section">
- <div class="section-heading">
-  <small>OUR COLLECTION</small>
-  <h2>منتجاتنا المميزة</h2>
-  <p>اختار كل اللي بتحتاجه لعالمك المائي</p>
- </div>
-
- <div class="toolbar">
-  <input id="search" type="search" placeholder="🔍 ابحث عن منتج..." oninput="searchProducts()">
-  <div class="filters">
-   <button class="active" onclick="setCategory('all',this)">الكل</button>
-   <button onclick="setCategory('fish',this)">الأسماك</button>
-   <button onclick="setCategory('tank',this)">الأحواض</button>
-   <button onclick="setCategory('equipment',this)">المعدات</button>
-   <button onclick="setCategory('food',this)">الطعام</button>
-  </div>
- </div>
-
- <div class="products" id="productList"></div>
-</section>
-
-<section id="cart" class="cart-section">
- <div class="section-heading">
-  <small>YOUR SHOPPING</small>
-  <h2>🛒 سلة المشتريات</h2>
-  <p>منتجاتك المختارة</p>
- </div>
- <div class="cart-box">
-  <div id="cartItems">السلة فارغة حالياً.</div>
-  <div class="cart-total" id="total">المجموع: 0 شيكل</div>
-  <button class="checkout-btn" onclick="checkout()">إتمام الطلب</button>
- </div>
-</section>
-
-<section id="about" class="about">
- <div>
-  <h2>مرحباً بك في SAMAKA STORE</h2>
-  <p>نحن متجر متخصص في عالم أسماك الزينة. نوفر مجموعة من الأسماك والأحواض والفلاتر والطعام ومستلزمات العناية، حتى تساعدك في إنشاء بيئة مائية جميلة ومريحة لأسماكك.</p>
-  <p>هدفنا أن نجعل تجربة اقتناء الأسماك والعناية بها أسهل وأجمل.</p>
- </div>
- <img src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=900&q=85" alt="أسماك زينة في حوض مائي">
 </section>
 
 <footer>
- <div class="logo">🐠 SAMAKA STORE</div>
- <p>عالم الأسماك والجمال المائي</p>
- <p>للتواصل: samakastore@example.com</p>
- <p>© 2026 SAMAKA STORE - جميع الحقوق محفوظة</p>
+<strong>SAMAKA STORE | سمكة ستور</strong>
+<p>كل ما يحتاجه عالمك المائي 🐠</p>
 </footer>
+
+<button id="cart" onclick="openCart()">🛒 السلة (<span id="count">0</span>)</button>
+
+<div id="cartPanel" onclick="if(event.target===this)closeCart()">
+<div class="panel">
+<button onclick="closeCart()">✖ إغلاق</button>
+<h2>سلة المشتريات</h2>
+<div id="cartItems"></div>
+<h3>المجموع: <span id="total">0</span> شيكل</h3>
+<button class="add" onclick="checkout()">إتمام الطلب</button>
+</div>
+</div>
 
 <script>
 const products=[
- {name:"سمكة ذهبية",price:20,cat:"fish",desc:"سمكة ذهبية جميلة لحوض الزينة.",image:"https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=700&q=80"},
- {name:"سمكة ذهبية صغيرة",price:15,cat:"fish",desc:"سمكة صغيرة بألوان جذابة.",image:"https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=700&q=80"},
- {name:"سمكة زينة مميزة",price:25,cat:"fish",desc:"إضافة رائعة لعالمك المائي.",image:"https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=700&q=80"},
- {name:"حوض سمك صغير",price:60,cat:"tank",desc:"حوض مناسب للمساحات الصغيرة.",image:"https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=700&q=80"},
- {name:"حوض سمك متوسط",price:120,cat:"tank",desc:"مساحة مناسبة لتجهيز حوض جميل.",image:"https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=700&q=80"},
- {name:"حوض سمك كبير",price:200,cat:"tank",desc:"حوض واسع لتصميم عالمك المائي.",image:"https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=700&q=80"},
- {name:"فلتر ماء",price:35,cat:"equipment",desc:"للمساعدة في المحافظة على نظافة الماء.",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80"},
- {name:"مضخة هواء",price:30,cat:"equipment",desc:"للمساعدة في تهوية الحوض.",image:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=700&q=80"},
- {name:"زينة حوض",price:15,cat:"equipment",desc:"لمسة جمالية داخل الحوض.",image:"https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=700&q=80"},
- {name:"طعام أسماك",price:18,cat:"food",desc:"طعام مخصص لأسماك الزينة.",image:"https://images.unsplash.com/photo-1605333396915-2b2b6e8a7d2e?auto=format&fit=crop&w=700&q=80"},
- {name:"طعام أسماك فاخر",price:28,cat:"food",desc:"خيار مميز لتغذية الأسماك.",image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80"},
- {name:"نبات مائي",price:12,cat:"food",desc:"لإضافة لمسة طبيعية للحوض.",image:"https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=80"}
+{id:1,name:"سمكة ذهبية",category:"fish",price:20,desc:"سمكة ذهبية جميلة للزينة.",image:"https://jimmygoldfish.com/cdn/shop/files/E524D8C4-F2E5-470B-897E-820AA1670E46.jpg?v=1708075902"},
+{id:2,name:"سمكة أوراندا",category:"fish",price:25,desc:"سمكة أوراندا بألوان جذابة.",image:"https://images.unsplash.com/photo-1524704654690-b56c05c78a00?w=700"},
+{id:3,name:"سمكة زينة",category:"fish",price:18,desc:"أسماك زينة ملونة.",image:"https://images.unsplash.com/photo-1530053969600-caed2596d242?w=700"},
+{id:4,name:"حوض زجاجي صغير",category:"tank",price:60,desc:"حوض زجاجي صغير.",image:"https://zookarina.pl/hpeciai/b1133d095c4cb84fcee23df359cdd317/pol_pl_Diversa-Akwarium-30x20x20-cm-3mm-12L-45302_1.webp"},
+{id:5,name:"حوض زجاجي متوسط",category:"tank",price:120,desc:"حوض زجاجي متوسط الحجم.",image:"https://www.aquaplante.fr/54955/aquarium-cuve-nue-aquael-cuve-60x30x30-4mm-54l.jpg"},
+{id:6,name:"حوض سمك كبير",category:"tank",price:200,desc:"حوض واسع لعالم مائي جميل.",image:"https://images.unsplash.com/photo-1524704654690-b56c05c78a00?w=700"},
+{id:7,name:"فلتر داخلي للحوض",category:"filter",price:35,desc:"فلتر لتنقية مياه الحوض.",image:"https://m.media-amazon.com/images/I/41-tSJsOB2L.jpg"},
+{id:8,name:"مضخة هواء",category:"filter",price:30,desc:"مضخة هواء لأحواض الأسماك.",image:"https://s7d2.scene7.com/is/image/PetSmart/5272509"},
+{id:9,name:"فلتر إسفنجي",category:"filter",price:25,desc:"فلتر إسفنجي للأحواض.",image:"https://m.media-amazon.com/images/I/61Qz5jZf9HL.jpg"},
+{id:10,name:"طعام أسماك رقائق",category:"food",price:18,desc:"طعام أسماك على شكل رقائق.",image:"https://static.wixstatic.com/media/cca505_24c7d38c6b4c4e1d8bea9db234887efe~mv2.png/v1/fit/w_500%2Ch_500%2Cq_90/file.png"},
+{id:11,name:"طعام أسماك حبيبات",category:"food",price:28,desc:"طعام أسماك على شكل حبيبات.",image:"https://media.cdnws.com/_i/1792/26775/612/77/ocean-nutrition-community-formula-pellets-l-600-gr-nourriture-granules-4-mm-pour-petits-poissons-d-eau-douce.jpeg"},
+{id:12,name:"نباتات زينة مائية",category:"decor",price:12,desc:"نباتات صناعية لتزيين الحوض.",image:"https://nwwholesaler.com/cdn/shop/products/69010.jpg?v=1679335140&width=1946"}
 ];
 
-let cart=[];
-let currentCategory="all";
+let cart={};
 
-function showProducts(list=products){
- const area=document.getElementById("productList");
- if(!list.length){
-  area.innerHTML='<div class="empty-search">ما لقينا منتجات مطابقة للبحث.</div>';
-  return;
- }
- area.innerHTML=list.map(p=>`
-  <div class="product-card">
-   <img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
-   <div class="product-info">
-    <h3>${p.name}</h3>
-    <div class="product-desc">${p.desc}</div>
-    <div class="price">${p.price} شيكل</div>
-    <button class="add-btn" onclick="addCart('${p.name}')">+ أضف إلى السلة</button>
-   </div>
-  </div>
- `).join("");
+function showProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+let cat=document.getElementById("category").value;
+let list=products.filter(p=>(cat==="all"||p.category===cat)&&p.name.toLowerCase().includes(q));
+document.getElementById("productsGrid").innerHTML=list.map(p=>`
+<div class="card">
+<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1530053969600-caed2596d242?w=700'">
+<div class="card-content">
+<h3>${p.name}</h3>
+<p>${p.desc}</p>
+<span class="price">${p.price} شيكل</span>
+<button class="add" onclick="add(${p.id})">أضف إلى السلة +</button>
+</div></div>`).join("");
 }
 
-function addCart(name){
- const p=products.find(x=>x.name===name);
- const item=cart.find(x=>x.name===name);
- if(item)item.qty++;
- else cart.push({...p,qty:1});
- showCart();
+function add(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function change(id,n){cart[id]+=n;if(cart[id]<=0)delete cart[id];updateCart()}
+function updateCart(){
+let entries=Object.entries(cart);
+document.getElementById("count").textContent=entries.reduce((s,[id,n])=>s+n,0);
+let total=0;
+document.getElementById("cartItems").innerHTML=entries.map(([id,n])=>{
+let p=products.find(x=>x.id==id);total+=p.price*n;
+return `<div class="cartItem"><span>${p.name}<br>${p.price} شيكل</span>
+<span><button onclick="change(${id},-1)">−</button> ${n} <button onclick="change(${id},1)">+</button></span></div>`;
+}).join("")||"السلة فارغة";
+document.getElementById("total").textContent=total;
 }
-
-function showCart(){
- const area=document.getElementById("cartItems");
- if(!cart.length){
-  area.innerHTML="السلة فارغة حالياً.";
- }else{
-  area.innerHTML=cart.map((p,i)=>`
-   <div class="cart-row">
-    <span><strong>${p.name}</strong><br>${p.price} شيكل × ${p.qty}</span>
-    <span>
-     <button onclick="changeQty(${i},1)">+</button>
-     <button onclick="changeQty(${i},-1)">-</button>
-     <button onclick="removeItem(${i})">حذف</button>
-    </span>
-   </div>
-  `).join("");
- }
- const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
- document.getElementById("total").innerText="المجموع: "+total+" شيكل";
-}
-
-function changeQty(i,n){
- cart[i].qty+=n;
- if(cart[i].qty<=0)cart.splice(i,1);
- showCart();
-}
-function removeItem(i){
- cart.splice(i,1);
- showCart();
-}
-function searchProducts(){
- const q=document.getElementById("search").value.trim().toLowerCase();
- const filtered=products.filter(p=>
-  p.name.toLowerCase().includes(q) &&
-  (currentCategory==="all"||p.cat===currentCategory)
- );
- showProducts(filtered);
-}
-function setCategory(cat,button){
- currentCategory=cat;
- document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- else{
-  const buttons=document.querySelectorAll(".filters button");
-  buttons.forEach(b=>{
-   if((cat==="all"&&b.textContent==="الكل")||
-      (cat==="fish"&&b.textContent==="الأسماك")||
-      (cat==="tank"&&b.textContent==="الأحواض")||
-      (cat==="equipment"&&b.textContent==="المعدات")||
-      (cat==="food"&&b.textContent==="الطعام"))b.classList.add("active");
-  });
- }
- searchProducts();
-}
+function openCart(){document.getElementById("cartPanel").style.display="block"}
+function closeCart(){document.getElementById("cartPanel").style.display="none"}
 function checkout(){
- if(!cart.length){
-  alert("أضيفي منتجات للسلة أولاً");
-  return;
- }
- alert("هذه سلة تجريبية للمشروع الجامعي. لا يتم إرسال طلب حقيقي.");
+if(!Object.keys(cart).length){alert("السلة فارغة");return}
+let message="طلب جديد من SAMAKA STORE:\n";
+let total=0;
+for(let [id,n] of Object.entries(cart)){
+let p=products.find(x=>x.id==id);
+message+=p.name+" × "+n+" = "+p.price*n+" شيكل\n";
+total+=p.price*n;
 }
-showProducts();
-showCart();
+message+="المجموع: "+total+" شيكل";
+alert(message+"\n\nيرجى التواصل مع المتجر لتأكيد الطلب.");
+}
+showProducts();updateCart();
 </script>
 </body>
 </html>
+
 
