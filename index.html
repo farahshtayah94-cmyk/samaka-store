@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMAKA STORE | سمكة ستور</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f2faff;color:#17364b}
+header{background:#063b59;color:white;padding:20px;text-align:center}
+header h1{margin:0;color:#ffd36a;font-size:32px}
+nav{background:#0b5576;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;margin:12px;font-weight:bold}
+.hero{padding:65px 20px;text-align:center;background:linear-gradient(135deg,#d9f5ff,#fff1c9)}
+.hero h2{font-size:35px;color:#075078}
+.hero p{font-size:18px}
+button{background:#087da3;color:white;border:0;padding:10px 17px;border-radius:8px;cursor:pointer}
+button:hover{background:#075078}
+section{padding:30px 6%}
+h2{text-align:center;color:#075078}
+.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:white;padding:18px;border-radius:14px;text-align:center;box-shadow:0 3px 12px #0001}
+.card .emoji{font-size:55px}
+.price{color:#07835d;font-weight:bold;font-size:19px}
+#search{display:block;margin:15px auto;padding:12px;width:90%;max-width:450px;border:1px solid #9bbacb;border-radius:9px}
+#cart{background:#e2f5ff;border-radius:12px;padding:20px}
+footer{background:#063b59;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🐠 SAMAKA STORE</h1>
+<p>كل ما تحتاجه أسماكك في مكان واحد!</p>
+</header>
+
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#categories">الأقسام</a>
+<a href="#products">المنتجات</a>
+<a href="#cart">سلة المشتريات</a>
+<a href="#about">من نحن</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>أهلاً بك في عالم الأسماك الذهبية</h2>
+<p>أسماك زينة جميلة، أحواض ومستلزمات بجودة مميزة.</p>
+<a href="#products"><button>تسوق الآن</button></a>
+</div>
+
+<section id="categories">
+<h2>أقسام المتجر</h2>
+<div class="categories">
+<div class="card"><div class="emoji">🐠</div><h3>أسماك الزينة</h3></div>
+<div class="card"><div class="emoji">🏝️</div><h3>أحواض السمك</h3></div>
+<div class="card"><div class="emoji">🫧</div><h3>الفلاتر والمضخات</h3></div>
+<div class="card"><div class="emoji">🐟</div><h3>طعام الأسماك</h3></div>
+</div>
+</section>
+
+<section id="products">
+<h2>منتجاتنا</h2>
+<input id="search" placeholder="ابحث عن منتج..." oninput="searchProducts()">
+<div class="products" id="productList"></div>
+</section>
+
+<section id="cart">
+<h2>🛒 سلة المشتريات</h2>
+<div id="cartItems">السلة فارغة حالياً.</div>
+<h3 id="total">المجموع: 0 شيكل</h3>
+<button onclick="checkout()">إتمام الطلب</button>
+</section>
+
+<section id="about">
+<h2>من نحن؟</h2>
+<p style="text-align:center">سمكة ستور متجر متخصص في بيع أسماك الزينة، وخاصة الأسماك الذهبية، بالإضافة إلى الأحواض والفلاتر والطعام واللوازم اللازمة للعناية بالأسماك.</p>
+</section>
+
+<footer>
+<p>© 2026 SAMAKA STORE - جميع الحقوق محفوظة</p>
+<p>للتواصل: samakastore@example.com</p>
+<p>سياسة الخصوصية | سياسة الشحن والاسترجاع</p>
+</footer>
+
+<script>
+const products=[
+{name:"سمكة ذهبية",price:20,cat:"fish",emoji:"🐠"},
+{name:"سمكة ذهبية صغيرة",price:15,cat:"fish",emoji:"🐟"},
+{name:"سمكة زينة مميزة",price:25,cat:"fish",emoji:"🐠"},
+{name:"حوض سمك صغير",price:60,cat:"tank",emoji:"🫧"},
+{name:"حوض سمك متوسط",price:120,cat:"tank",emoji:"🏝️"},
+{name:"حوض سمك كبير",price:200,cat:"tank",emoji:"🐠"},
+{name:"فلتر ماء",price:35,cat:"equipment",emoji:"🫧"},
+{name:"مضخة هواء",price:30,cat:"equipment",emoji:"💨"},
+{name:"زينة حوض",price:15,cat:"equipment",emoji:"🌿"},
+{name:"طعام أسماك",price:18,cat:"food",emoji:"🥣"},
+{name:"طعام أسماك فاخر",price:28,cat:"food",emoji:"🐟"},
+{name:"نبات مائي",price:12,cat:"food",emoji:"🌱"}
+];
+let cart=[];
+function showProducts(list=products){
+document.getElementById("productList").innerHTML=list.map((p,i)=>`
+<div class="card"><div class="emoji">${p.emoji}</div>
+<h3>${p.name}</h3><p class="price">${p.price} شيكل</p>
+<button onclick="addCart('${p.name}')">أضف إلى السلة</button></div>`).join("");
+}
+function addCart(name){
+let p=products.find(x=>x.name===name);
+let item=cart.find(x=>x.name===name);
+if(item)item.qty++;else cart.push({...p,qty:1});
+showCart();
+}
+function showCart(){
+let area=document.getElementById("cartItems");
+if(!cart.length){area.innerHTML="السلة فارغة حالياً."}
+else{area.innerHTML=cart.map((p,i)=>`
+<p>${p.name} - ${p.price} شيكل × ${p.qty}
+<button onclick="changeQty(${i},1)">+</button>
+<button onclick="changeQty(${i},-1)">-</button>
+<button onclick="removeItem(${i})">حذف</button></p>`).join("")}
+document.getElementById("total").innerText="المجموع: "+cart.reduce((s,p)=>s+p.price*p.qty,0)+" شيكل";
+}
+function changeQty(i,n){cart[i].qty+=n;if(cart[i].qty<=0)cart.splice(i,1);showCart()}
+function removeItem(i){cart.splice(i,1);showCart()}
+function searchProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+showProducts(products.filter(p=>p.name.toLowerCase().includes(q)));
+}
+function checkout(){
+if(!cart.length){alert("أضيفي منتجات للسلة أولاً");return}
+alert("هذه سلة تجريبية للمشروع الجامعي. لا يتم إرسال طلب حقيقي.");
+}
+showProducts();
+</script>
+</body>
+</html>
